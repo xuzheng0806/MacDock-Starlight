@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="starlight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MacDock · 二游日常</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <main id="stage">
+    <section id="gameCard" class="liquid-card game-card" role="region" aria-label="二游日常与游戏模式" tabindex="-1">
+      <div class="card-glass" aria-hidden="true"></div>
+      <div class="card-stars" aria-hidden="true"></div>
+      <div class="card-rim" aria-hidden="true"></div>
+      <div class="game-body">
+        <header class="game-top title-zone">
+          <span class="brand"><i class="spark" aria-hidden="true"></i>原神日常</span>
+          <span class="drag-grip" aria-hidden="true"></span>
+          <button id="loginBtn" class="mini-btn" type="button" title="登录任意二游账号 / 添加游戏">+ 登录</button>
+          <button id="syncBtn" class="mini-btn icon-only" type="button" title="立即刷新同步账号游戏数据" aria-label="刷新同步">↻</button>
+          <button id="gameMode" class="mode-switch" type="button" role="switch" aria-checked="false" title="游戏模式：隐藏或恢复其他桌面卡片">
+            <span id="modeLabel">游戏</span><span class="mode-led" aria-hidden="true"></span>
+          </button>
+        </header>
+
+        <div id="gameList" class="resin-list"></div>
+
+        <div id="eventBox" class="event-box">
+          <div class="event-head"><span>✦ 限时活动到期</span><span id="eventCount" class="event-count">加载中…</span></div>
+          <div id="eventList" class="event-list"></div>
+        </div>
+
+        <div id="emptyState" class="empty-accounts" hidden>
+          <p class="empty-tip">登录账号后自动扫描已绑定游戏</p>
+          <div class="quick-platforms">
+            <button type="button" class="lens-button plat-btn" data-platform="miyoushe">米游社</button>
+            <button type="button" class="lens-button plat-btn" data-platform="kuro">库街区</button>
+            <button type="button" class="lens-button plat-btn" data-platform="skland">森空岛</button>
+            <button type="button" class="lens-button plat-btn" data-platform="custom-form">+ 自定义</button>
+          </div>
+        </div>
+
+        <div class="calendar-row">
+          <div class="countdown"><span class="countdown-label"><i aria-hidden="true">◈</i>周本刷新</span><strong id="weeklyCountdown">—</strong></div>
+          <div class="countdown"><span class="countdown-label"><i aria-hidden="true">◇</i>月度刷新</span><strong id="monthlyCountdown">—</strong></div>
+        </div>
+        <span id="gameStatus" class="game-status" role="status" aria-live="polite"></span>
+      </div>
+      <span class="card-border" aria-hidden="true"></span>
+    </section>
+    <div class="resize-handles" aria-hidden="true"></div>
+
+    <!-- 校准弹窗 -->
+    <div id="calibrateBackdrop" class="calibrate-backdrop" hidden>
+      <form id="calibrateForm" class="calibrate-panel" role="dialog" aria-modal="true" aria-labelledby="calibrateTitle">
+        <h2 id="calibrateTitle">校准当前体力</h2>
+        <p id="calibrateHint">输入当前的体力值</p>
+        <input id="calibrateInput" type="number" inputmode="numeric" step="1" required>
+        <p id="calibrateError" class="calibrate-error" role="alert"></p>
+        <div class="calibrate-actions">
+          <button id="calibrateCancel" class="lens-button" type="button">取消</button>
+          <button id="calibrateSubmit" class="lens-button is-primary" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 账号登录与自定义游戏弹窗 -->
+    <div id="accountBackdrop" class="calibrate-backdrop" hidden>
+      <div class="calibrate-panel account-panel" role="dialog" aria-modal="true" aria-labelledby="accTitle">
+        <h2 id="accTitle">游戏账号接入（默认 Chrome）</h2>
+        <p>点下方平台默认用谷歌浏览器打开登录；如需卡片自动同步体力，可粘贴 Cookie 或点内嵌扫码</p>
+        <div class="plat-grid">
+          <button type="button" class="lens-button plat-btn" data-platform="miyoushe">✦ Chrome 打开米游社</button>
+          <button type="button" class="lens-button plat-btn" data-platform="kuro">◈ Chrome 打开库街区</button>
+          <button type="button" class="lens-button plat-btn" data-platform="skland">◇ Chrome 打开森空岛</button>
+          <button type="button" class="lens-button plat-btn" data-platform="miyoushe" data-embedded="1">📱 内嵌扫码自动读取（免复制）</button>
+        </div>
+        <form id="cookieBindForm" class="custom-form">
+          <div class="custom-title">从 Chrome 同步体力（粘贴 Cookie）</div>
+          <input id="cookieInput" type="text" placeholder="在 Chrome 登录后粘贴米游社 Cookie">
+          <div class="calibrate-actions">
+            <button type="submit" class="lens-button is-primary">绑定并自动扫描游戏</button>
+          </div>
+        </form>
+        <div id="accountList" class="connected-accounts"></div>
+        <form id="customGameForm" class="custom-form">
+          <div class="custom-title">添加任意其他二游</div>
+          <input id="customName" type="text" placeholder="游戏名（如 蓝色星原 / 白银之城）" maxlength="20" required>
+          <div class="custom-row">
+            <input id="customMax" type="number" placeholder="上限" value="240" min="1" max="9999">
+            <input id="customRec" type="number" placeholder="分/点" value="6" min="1" max="1440">
+          </div>
+          <input id="customUrl" type="text" placeholder="可选：社区/登录网址">
+          <div class="calibrate-actions">
+            <button id="accClose" class="lens-button" type="button">关闭</button>
+            <button type="submit" class="lens-button is-primary">添加游戏</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

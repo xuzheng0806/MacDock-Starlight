@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="starlight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MacDock · B站创作数据 / 热搜</title>
+  <link rel="stylesheet" href="bili.css">
+</head>
+<body>
+  <main id="stage">
+    <section id="biliCard" class="liquid-card bili-card" role="region" aria-label="B站创作数据与热搜" tabindex="-1">
+      <div class="card-glass" aria-hidden="true"></div>
+      <div class="card-stars" aria-hidden="true"></div>
+      <div class="card-rim" aria-hidden="true"></div>
+      <div class="bili-body">
+        <header class="bili-top title-zone">
+          <span class="brand"><i class="spark" aria-hidden="true"></i>B站速览</span>
+          <span class="drag-grip" aria-hidden="true"></span>
+          <button id="refreshData" class="icon-button" type="button" aria-label="刷新当前页" title="刷新当前页">↻</button>
+        </header>
+        <div class="bili-tabs" role="tablist" aria-label="内容切换">
+          <button id="hotTab" class="tab is-active" role="tab" aria-selected="true" aria-controls="hotPanel" type="button">B站热搜</button>
+          <button id="boardTab" class="tab" role="tab" aria-selected="false" aria-controls="boardPanel" type="button">创作看板</button>
+        </div>
+        <div id="hotPanel" class="bili-panel" role="tabpanel" aria-labelledby="hotTab">
+          <p id="hotStatus" class="status-line" role="status" aria-live="polite">正在打探热搜…</p>
+          <ol id="hotList" class="hot-list" aria-label="B站热搜榜"></ol>
+        </div>
+        <div id="boardPanel" class="bili-panel" role="tabpanel" aria-labelledby="boardTab" hidden>
+          <p id="boardStatus" class="status-line" role="status" aria-live="polite">本地 CLI 按需识别中…</p>
+          <div id="metrics" class="metrics" hidden>
+            <div class="metric"><span class="metric-label">播放</span><strong id="metricPlay">—</strong></div>
+            <div class="metric"><span class="metric-label">粉丝</span><strong id="metricFans">—</strong></div>
+            <div class="metric"><span class="metric-label">互动</span><strong id="metricReach">—</strong></div>
+          </div>
+          <nav class="quick-links" aria-label="B站快捷入口">
+            <button type="button" class="quick-links main-link" data-url="https://member.bilibili.com/platform/home"><span>创作中心</span><span aria-hidden="true">↗</span></button>
+            <div class="link-grid">
+              <button type="button" class="lens-button" data-url="https://t.bilibili.com"><span>动态</span><span aria-hidden="true">↗</span></button>
+              <button type="button" class="lens-button" data-url="https://message.bilibili.com"><span>通知</span><span aria-hidden="true">↗</span></button>
+            </div>
+          </nav>
+        </div>
+      </div>
+      <footer class="bili-foot"><span class="ticker"><i aria-hidden="true"></i><span id="footNote">向下看大家正在聊什么</span></span></footer>
+      <span class="card-border" aria-hidden="true"></span>
+    </section>
+    <div class="resize-handles" aria-hidden="true"></div>
+  </main>
+  <script src="bili.js"></script>
+</body>
+</html>

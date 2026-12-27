@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="starlight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MacDock · 便签与倒计时</title>
+  <link rel="stylesheet" href="notes.css">
+</head>
+<body>
+  <main id="stage">
+    <section id="card" class="glass-card" role="region" aria-label="便签与倒计时">
+      <div class="glass" aria-hidden="true"></div><div class="stars" aria-hidden="true"></div>
+      <span class="rim" aria-hidden="true"></span>
+      <div class="body">
+        <header class="top title-zone" title="拖动移动 · 双击标题区复位">
+          <i class="spark" aria-hidden="true"></i><h1>便签</h1>
+          <span id="todoCount" class="pill">0 条灵感</span><span class="grip" aria-hidden="true"></span>
+        </header>
+        <form id="todoForm" class="todo-form">
+          <input id="todoInput" class="field" type="text" maxlength="300" autocomplete="off" placeholder="记下待办或灵感..." aria-label="新增待办或灵感">
+          <button id="add" class="square" type="submit" aria-label="添加条目" title="添加到清单">＋</button>
+        </form>
+        <div class="list-wrap">
+          <ul id="todoList" class="todo-list" aria-label="待办与灵感清单"></ul>
+          <p id="emptyTodos" class="empty">写下想做的事，按 Enter 收藏一闪念。</p>
+        </div>
+        <div class="todo-foot">
+          <span id="todoSummary">轻装上阵</span>
+          <button id="clearDone" class="text-btn" disabled>清空已完成</button>
+        </div>
+        <div class="divider" aria-hidden="true"></div>
+        <section class="timer" aria-label="迷你倒计时">
+          <header class="timer-head"><span class="timer-label">专注一下</span><span id="timerMode" class="mode">准备就绪</span></header>
+          <div class="timer-line">
+            <time id="timeText" class="timer-time" aria-label="剩余时间">25:00</time>
+            <span class="timer-actions"><button id="timerToggle" class="timer-btn primary">开始</button><button id="timerReset" class="timer-btn" title="重置倒计时">重置</button></span>
+          </div>
+          <div class="timer-controls" data-no-drag>
+            <button class="preset active" type="button" data-minutes="15" aria-pressed="true">15m</button>
+            <button class="preset" type="button" data-minutes="25" aria-pressed="false">25m</button>
+            <button class="preset" type="button" data-minutes="45" aria-pressed="false">45m</button>
+            <button class="preset" type="button" data-minutes="0" aria-pressed="false">自定</button>
+            <input id="customMinutes" class="field mins" type="number" min="1" max="600" step="1" value="25" aria-label="自定义分钟数" title="1–600 分钟，回车应用" hidden>
+          </div>
+          <div class="timer-rail" aria-hidden="true"><i id="timerProgress"></i></div>
+        </section>
+      </div>
+      <span class="rz rz-n" data-edge="n" aria-hidden="true"></span><span class="rz rz-s" data-edge="s" aria-hidden="true"></span>
+      <span class="rz rz-e" data-edge="e" aria-hidden="true"></span><span class="rz rz-w" data-edge="w" aria-hidden="true"></span>
+      <span class="rz rz-ne" data-edge="ne" aria-hidden="true"></span><span class="rz rz-nw" data-edge="nw" aria-hidden="true"></span>
+      <span class="rz rz-se" data-edge="se" aria-hidden="true"></span><span class="rz rz-sw" data-edge="sw" aria-hidden="true"></span>
+    </section>
+  </main>
+  <script src="notes.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "contentrating": "Everyone",
+  "description": "海湾日记 · 猫猫(杰米奈) + 大肥鱼(深深) + 龙妈(白龙娘) 真4K六时段实时动态壁纸。随系统时间自动流转清晨/上午/午后/黄昏/夜晚/深夜，附带分时柔光、海面波光、灯塔光束、热茶袅烟、星尘微粒与轻柔鼠标视差。",
+  "file": "index.html",
+  "general": {
+    "properties": {
+      "timemode": {
+        "index": 0,
+        "options": [
+          { "label": "跟随系统时间（自动切换）", "value": "auto" },
+          { "label": "演示轮播（每20秒切换）", "value": "demo" },
+          { "label": "03:00 凌晨 · 相拥熟睡", "value": "0300" },
+          { "label": "06:00 清晨 · 海湾早茶", "value": "0600" },
+          { "label": "09:00 上午 · 晴朗海风", "value": "0900" },
+          { "label": "14:00 午后 · 慵懒茶歇", "value": "1400" },
+          { "label": "17:30 黄昏 · 金色日落", "value": "1730" },
+          { "label": "20:00 夜晚 · 华灯初上", "value": "2000" },
+          { "label": "23:30 深夜 · 星夜灯塔", "value": "2330" }
+        ],
+        "order": 100,
+        "text": "时段模式",
+        "type": "combo",
+        "value": "auto"
+      },
+      "fxstrength": {
+        "fraction": false,
+        "index": 1,
+        "max": 100,
+        "min": 0,
+        "order": 101,
+        "text": "光影与粒子强度 (%)",
+        "type": "slider",
+        "value": 65
+      },
+      "parallax": {
+        "index": 2,
+        "order": 102,
+        "text": "轻柔鼠标视差",
+        "type": "bool",
+        "value": true
+      }
+    }
+  },
+  "preview": "preview.jpg",
+  "tags": ["Anime"],
+  "title": "海湾日记 · 三人4K分时动态壁纸",
+  "type": "web",
+  "version": 1
+}

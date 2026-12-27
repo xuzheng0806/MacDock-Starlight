@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>lnkcheck</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\ShortcutResolver.cs" Link="ShortcutResolver.cs" />
+    <Compile Include="..\..\Log.cs" Link="Log.cs" />
+    <Compile Include="Program.cs" />
+    <None Include="..\..\ShortcutResolver.cs" Link="ShortcutResolver.cs" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\Log.cs" Link="Log.cs" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\WinUtil.cs" Link="WinUtil.cs" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

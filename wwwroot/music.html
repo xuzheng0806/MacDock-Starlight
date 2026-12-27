@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="gemini">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MacDock Music Card</title>
+  <link rel="stylesheet" href="music.css">
+</head>
+<body>
+  <div id="stage">
+    <div id="music" class="music standby" role="region" aria-label="MacDock 竖版音乐卡片">
+      <div class="music-glass" aria-hidden="true"></div>
+      <div class="music-bg" id="musicBg" aria-hidden="true">
+        <img class="music-bg-img" id="musicBgImg" alt="">
+        <div class="music-bg-scrim"></div>
+      </div>
+      <div class="music-rim" aria-hidden="true"></div>
+
+      <!-- 顶部栏（可拖动） -->
+      <div class="card-top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text" id="brandText">网易云音乐</span>
+        <button class="search-toggle" id="btnSearch" type="button" aria-label="搜索歌曲" title="搜索歌曲">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <span class="drag-grip" aria-hidden="true"></span>
+      </div>
+
+      <!-- 搜索浮层（平时隐藏） -->
+      <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+        <div class="search-bar">
+          <input id="searchInput" type="text" placeholder="搜索歌名 / 歌手…" autocomplete="off">
+          <button id="btnSearchClose" type="button" title="关闭">✕</button>
+        </div>
+        <div class="search-results" id="searchResults">
+          <div class="search-tip">输入关键词后回车搜索网易云</div>
+        </div>
+      </div>
+
+      <!-- 大专辑封面 / 黑胶唱片 -->
+      <div class="music-cover" id="cover" title="点击打开 / 切回网易云音乐">
+        <div class="cover-art" id="coverArt">
+          <svg class="vinyl" viewBox="0 0 160 160" width="100%" height="100%" aria-hidden="true">
+            <defs>
+              <radialGradient id="vinylBg" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#2a2d36"/>
+                <stop offset="0.55" stop-color="#14161c"/>
+                <stop offset="1" stop-color="#0a0b0f"/>
+              </radialGradient>
+              <radialGradient id="vinylCore" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#ff6b6b"/>
+                <stop offset="0.65" stop-color="#d33a3a"/>
+                <stop offset="1" stop-color="#7c161c"/>
+              </radialGradient>
+            </defs>
+            <circle cx="80" cy="80" r="76" fill="url(#vinylBg)"/>
+            <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+            <circle cx="80" cy="80" r="59" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+            <circle cx="80" cy="80" r="50" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+            <circle cx="80" cy="80" r="41" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+            <circle cx="80" cy="80" r="30" fill="url(#vinylCore)"/>
+            <circle cx="80" cy="80" r="7" fill="#171920"/>
+            <circle cx="80" cy="80" r="2.6" fill="#f5f7fc"/>
+            <path d="M80 42c11 0 20 6 24 15-8-4-18-6-29-4 3-6 4-9 5-11z" fill="rgba(255,255,255,.35)"/>
+          </svg>
+        </div>
+        <img class="cover-img" id="coverImg" alt="" style="display:none">
+        <span class="cover-badge" id="coverBadge" aria-hidden="true">♪</span>
+      </div>
+
+      <!-- 歌曲信息 -->
+      <div class="music-info">
+        <div class="music-title" id="title">网易云音乐</div>
+        <div class="music-artist" id="artist">点击封面或播放键打开</div>
+      </div>
+
+      <!-- 歌词滚动区 -->
+      <div class="lyric-box" id="lyricBox">
+        <div class="lyric-track" id="lyricTrack">
+          <div class="lyric-line active">点开网易云音乐 · 自动同步歌词</div>
+        </div>
+      </div>
+
+      <!-- 进度条与时间 -->
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-times">
+          <span id="posText">0:00</span>
+          <span id="durText">0:00</span>
+        </div>
+      </div>
+
+      <!-- 控制栏：上一首 / 播放暂停 / 下一首 -->
+      <div class="music-controls">
+        <button class="mbtn" id="btnPrev" type="button" aria-label="上一首" title="上一首">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6 5h2.4v14H6zM19.5 5v14L9 12z"/></svg>
+        </button>
+        <button class="mbtn mbtn-main" id="btnPlay" type="button" aria-label="播放/暂停" title="播放 / 暂停">
+          <svg id="icPlay" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5.2v13.6L18.8 12z"/></svg>
+          <svg id="icPause" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="display:none"><path d="M6.8 5h4v14h-4zM13.2 5h4v14h-4z"/></svg>
+        </button>
+        <button class="mbtn" id="btnNext" type="button" aria-label="下一首" title="下一首">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M15.6 5H18v14h-2.4zM4.5 5v14L15 12z"/></svg>
+        </button>
+      </div>
+
+      <!-- 拖拽缩放热区（四边 + 四角） -->
+      <div class="rz rz-n" data-edge="n"></div>
+      <div class="rz rz-s" data-edge="s"></div>
+      <div class="rz rz-e" data-edge="e"></div>
+      <div class="rz rz-w" data-edge="w"></div>
+      <div class="rz rz-nw" data-edge="nw"></div>
+      <div class="rz rz-ne" data-edge="ne"></div>
+      <div class="rz rz-sw" data-edge="sw"></div>
+      <div class="rz rz-se" data-edge="se" title="拖动调节大小"></div>
+    </div>
+  </div>
+  <script src="music.js"></script>
+</body>
+</html>

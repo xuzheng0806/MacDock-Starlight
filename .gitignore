@@ -1,0 +1,36 @@
+# Build outputs & runtime data
+bin/
+obj/
+self-test-bin/
+self-test-obj/
+dist/
+.tools/
+data/
+*.exe
+*.dll
+*.pdb
+*.log
+*.bak
+*.tmp
+*.user
+*.suo
+
+# Sensitive user state & credentials
+*accounts*.json
+*cookie*
+*token*
+*-pos.json
+notes-data.json
+shelf-data.json
+gallery-config.json
+game-data.json
+dock-pins.json
+backup-original.json
+
+# Large binary media & caches
+WebView2/
+*.db
+*.db-wal
+*.db-shm
+.vs/
+.vscode/

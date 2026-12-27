@@ -1,0 +1,96 @@
+{
+    "generatedAt":  "2026-12-27 21:55:26",
+    "pass":  15,
+    "fail":  0,
+    "total":  15,
+    "screen":  "3840x2160 dpr=1.75",
+    "checks":  [
+                   {
+                       "name":  "测试底窗启动",
+                       "pass":  true,
+                       "detail":  "hwnd=0x2BF0EC6 rect=770,1840,3070,2160"
+                   },
+                   {
+                       "name":  "Dock 启动并页面就绪",
+                       "pass":  true,
+                       "detail":  "hwnd=0x9C09F4 dpr=1.75"
+                   },
+                   {
+                       "name":  "layout.json 可解析",
+                       "pass":  true,
+                       "detail":  "slots=6 dock=63,33 544x92 iconSize=64"
+                   },
+                   {
+                       "name":  "窗口收缩为紧凑胶囊窗口（不再满屏）",
+                       "pass":  true,
+                       "detail":  "window=1334,1917,1171x243 screen=3840x2160"
+                   },
+                   {
+                       "name":  "SetWindowRgn 生效（区域 ≠ 整窗，窗口顶部留透明余量）",
+                       "pass":  true,
+                       "detail":  "region=108,56,1065,222 w=957 h=166 window=1171x243 screenW=3840 insideWindow=True"
+                   },
+                   {
+                       "name":  "透明空隙跨进程点击穿透",
+                       "pass":  true,
+                       "detail":  "point=(1920,1920) inTarget=True WindowFromPoint=MacDockClickTarget targetClicks 0-\u003e1 dockLaunches 0-\u003e0"
+                   },
+                   {
+                       "name":  "鱼眼放大 + SetWindowRgn 跟随轮廓",
+                       "pass":  true,
+                       "detail":  "rest=(108,56,1065,222) hover=(72,38,1101,222) w:957-\u003e1029 h:166-\u003e184"
+                   },
+                   {
+                       "name":  "悬停放大态 SetWindowRgn 完全落在窗口客户区内",
+                       "pass":  true,
+                       "detail":  "hover=(72,38,1101,222) window=0,0,1171,243 headroomCss=33"
+                   },
+                   {
+                       "name":  "移开后区域精确回弹",
+                       "pass":  true,
+                       "detail":  "rest=(108,56,1065,222) after=(107,56,1064,222)"
+                   },
+                   {
+                       "name":  "点击图标 → 宿主 ShellExecute 启动",
+                       "pass":  true,
+                       "detail":  "slot=测试应用 4 at=(2050,2055) hitWindow=msedgewebview2 LAUNCH=True marker=True markers=1"
+                   },
+                   {
+                       "name":  "动画流畅度采样（PERF）",
+                       "pass":  true,
+                       "detail":  "fps=160 frames=289 avgMs=6.25 p95Ms=6.3 maxMs=6.4 over25ms=0 sampleMs=1806 regionSends=102 regionErrors=0"
+                   },
+                   {
+                       "name":  "强杀 MacDock 后 explorer 进程不变",
+                       "pass":  true,
+                       "detail":  "explorer before=[2880,12336,26980] after=[2880,12336,26980] dockGone=True"
+                   },
+                   {
+                       "name":  "Shell_TrayWnd 仍有效",
+                       "pass":  true,
+                       "detail":  "hwnd=0x1015E before=True after=True"
+                   },
+                   {
+                       "name":  "任务栏自动隐藏设置快照不变",
+                       "pass":  true,
+                       "detail":  "sha256(base64)before=FJH5xno2dNOhqnPsF3He5m5DM9pnAqEAF7zVzVS+CO4= after=FJH5xno2dNOhqnPsF3He5m5DM9pnAqEAF7zVzVS+CO4="
+                   },
+                   {
+                       "name":  "强杀后原位置点击穿透到底窗",
+                       "pass":  true,
+                       "detail":  "point=(2050,2055) hit=MacDockClickTarget targetClicks 1-\u003e2"
+                   }
+               ],
+    "perf":  {
+                 "type":  "perf",
+                 "fps":  160,
+                 "frames":  289,
+                 "avgMs":  6.25,
+                 "p95Ms":  6.3,
+                 "maxMs":  6.4,
+                 "over25ms":  0,
+                 "sampleMs":  1806,
+                 "regionSends":  102,
+                 "hovered":  2
+             }
+}

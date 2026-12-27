@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海湾日记 · 4K 分时动态壁纸</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100vw; height: 100vh; overflow: hidden;
+    background: #0b1020; user-select: none;
+  }
+  #scene {
+    position: fixed; inset: -1.8%;
+    width: 103.6%; height: 103.6%;
+    will-change: transform;
+    transform: translate3d(0, 0, 0) scale(1.005);
+  }
+  .bg-layer {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 2.6s ease-in-out;
+    pointer-events: none;
+  }
+  .bg-layer.active { opacity: 1; }
+  #fx {
+    position: fixed; inset: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+  #vignette {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    background: radial-gradient(120% 110% at 50% 48%, transparent 62%, rgba(5, 8, 18, 0.28) 100%);
+  }
+</style>
+</head>
+<body>
+  <div id="scene">
+    <img id="layerA" class="bg-layer active" alt="">
+    <img id="layerB" class="bg-layer" alt="">
+  </div>
+  <canvas id="fx"></canvas>
+  <div id="vignette"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const SLOTS = [
+    { key: '0300', file: 'assets/0300.png', startMin: 1 * 60,       mood: 'night' },
+    { key: '0600', file: 'assets/0600.png', startMin: 5 * 60 + 30,  mood: 'dawn' },
+    { key: '0900', file: 'assets/0900.png', startMin: 8 * 60 + 30,  mood: 'morning' },
+    { key: '1400', file: 'assets/1400.png', startMin: 12 * 60 + 30, mood: 'afternoon' },
+    { key: '1730', file: 'assets/1730.png', startMin: 16 * 60 + 30, mood: 'sunset' },
+    { key: '2000', file: 'assets/2000.png', startMin: 19 * 60,      mood: 'evening' },
+    { key: '2330', file: 'assets/2330.png', startMin: 22 * 60,      mood: 'night' },
+  ];
+
+  const cfg = {
+    timeMode: 'auto',
+    fxStrength: 0.65,
+    parallax: true,
+  };
+
+  const scene = document.getElementById('scene');
+  const layers = [document.getElementById('layerA'), document.getElementById('layerB')];
+  const canvas = document.getElementById('fx');
+  const ctx = canvas.getContext('2d', { alpha: true });
+
+  let frontIdx = 0;
+  let currentSlot = null;
+  let demoIdx = 0;
+  let demoTimer = null;
+
+  function slotForNow() {
+    if (cfg.timeMode === 'demo') return SLOTS[demoIdx % SLOTS.length];
+    if (cfg.timeMode !== 'auto') {
+      return SLOTS.find(s => s.key === cfg.timeMode) || SLOTS[3];
+    }
+    const now = new Date();
+    const m = now.getHours() * 60 + now.getMinutes();
+    let chosen = SLOTS[SLOTS.length - 1];
+    for (const s of SLOTS) {
+      if (m >= s.startMin) chosen = s;
+    }
+    return chosen;
+  }
+
+  function applySlot(slot, instant = false) {
+    if (!slot || (currentSlot && currentSlot.key === slot.key)) return;
+    currentSlot = slot;
+    const nextIdx = 1 - frontIdx;
+    const back = layers[nextIdx];
+    const front = layers[frontIdx];
+    const show = () => {
+      if (currentSlot.key !== slot.key) return;
+      if (instant) {
+        back.style.transition = 'none';
+        front.style.transition = 'none';
+      } else {
+        back.style.transition = 'opacity 2.6s ease-in-out';
+        front.style.transition = 'opacity 2.6s ease-in-out';
+      }
+      back.classList.add('active');
+      front.classList.remove('active');
+      frontIdx = nextIdx;
+      if (instant) requestAnimationFrame(() => { back.style.transition = ''; front.style.transition = ''; });
+    };
+    back.onload = show;
+    back.src = slot.file;
+    if (back.complete && back.naturalWidth) show();
+  }
+
+  function resetDemoTimer() {
+    if (demoTimer) { clearInterval(demoTimer); demoTimer = null; }
+    if (cfg.timeMode === 'demo') {
+      demoIdx = Math.max(0, SLOTS.findIndex(s => s.key === (currentSlot ? currentSlot.key : '1730')));
+      demoTimer = setInterval(() => {
+        demoIdx = (demoIdx + 1) % SLOTS.length;
+        applySlot(SLOTS[demoIdx], false);
+      }, 20000);
+    }
+  }
+
+  window.wallpaperPropertyListener = {
+    applyUserProperties(props) {
+      if (props.timemode) {
+        cfg.timeMode = props.timemode.value || 'auto';
+        resetDemoTimer();
+        applySlot(slotForNow(), false);
+      }
+      if (props.fxstrength) {
+        cfg.fxStrength = Math.max(0, Math.min(1, Number(props.fxstrength.value) / 100));
+      }
+      if (props.parallax) {
+        cfg.parallax = !!props.parallax.value;
+      }
+    }
+  };
+
+  // Lively Wallpaper custom properties listener
+  const LIVELY_MODES = ['auto', 'demo', '0300', '0600', '0900', '1400', '1730', '2000', '2330'];
+  window.livelyPropertyListener = (name, val) => {
+    if (name === 'timeMode') {
+      cfg.timeMode = typeof val === 'number' ? (LIVELY_MODES[val] || 'auto') : String(val || 'auto');
+      resetDemoTimer();
+      applySlot(slotForNow(), false);
+    } else if (name === 'fxStrength') {
+      cfg.fxStrength = Math.max(0, Math.min(1, Number(val) / 100));
+    } else if (name === 'parallax') {
+      cfg.parallax = !!val;
+    }
+  };
+
+  // --- Mouse parallax + gentle breathing ---
+  let mx = 0, my = 0, curX = 0, curY = 0;
+  window.addEventListener('mousemove', (e) => {
+    mx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+    my = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+  }, { passive: true });
+
+  // --- Canvas particles & mood lighting (30fps low power) ---
+  let W = 0, H = 0;
+  const particles = [];
+  const stars = [];
+  const steam = [];
+
+  function resize() {
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    W = canvas.width = Math.round(window.innerWidth * dpr);
+    H = canvas.height = Math.round(window.innerHeight * dpr);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  for (let i = 0; i < 42; i++) {
+    particles.push({
+      x: Math.random(), y: Math.random(),
+      r: 0.9 + Math.random() * 2.4,
+      vx: (Math.random() - 0.5) * 0.00018,
+      vy: -0.00012 - Math.random() * 0.00028,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.6 + Math.random() * 1.4,
+    });
+  }
+  for (let i = 0; i < 26; i++) {
+    stars.push({
+      x: 0.56 + Math.random() * 0.40,
+      y: 0.03 + Math.random() * 0.28,
+      r: 0.8 + Math.random() * 1.6,
+      phase: Math.random() * Math.PI * 2,
+      speed: 1.0 + Math.random() * 2.0,
+    });
+  }
+  for (let i = 0; i < 12; i++) {
+    steam.push({
+      t: Math.random(),
+      xOff: (Math.random() - 0.5) * 0.018,
+      size: 10 + Math.random() * 18,
+      speed: 0.06 + Math.random() * 0.05,
+    });
+  }
+
+  let lastDraw = 0;
+  function render(now) {
+    requestAnimationFrame(render);
+    if (now - lastDraw < 33) return; // cap ~30fps for ultra-low CPU/GPU
+    const dt = Math.min(0.08, (now - lastDraw) / 1000);
+    lastDraw = now;
+
+    // Gentle parallax + slow breathing
+    const breath = 1.006 + Math.sin(now * 0.00042) * 0.005;
+    const tx = cfg.parallax ? -mx * 10 : 0;
+    const ty = cfg.parallax ? -my * 6 : 0;
+    curX += (tx - curX) * 0.05;
+    curY += (ty - curY) * 0.05;
+    scene.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0) scale(${breath.toFixed(4)})`;
+
+    ctx.clearRect(0, 0, W, H);
+    const strength = cfg.fxStrength;
+    if (strength <= 0.01 || !currentSlot) return;
+
+    const mood = currentSlot.mood;
+    const t = now * 0.001;
+
+    // 1. Window ambient sun / sunset glow
+    if (mood === 'dawn' || mood === 'morning' || mood === 'afternoon' || mood === 'sunset') {
+      const gx = W * 0.78, gy = H * 0.24;
+      const rad = Math.max(W, H) * 0.62;
+      const pulse = 0.85 + Math.sin(t * 0.6) * 0.15;
+      const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, rad);
+      if (mood === 'sunset') {
+        g.addColorStop(0, `rgba(255, 175, 92, ${0.22 * strength * pulse})`);
+        g.addColorStop(0.45, `rgba(255, 130, 76, ${0.09 * strength * pulse})`);
+        g.addColorStop(1, 'rgba(255, 120, 60, 0)');
+      } else if (mood === 'dawn') {
+        g.addColorStop(0, `rgba(255, 200, 218, ${0.18 * strength * pulse})`);
+        g.addColorStop(0.5, `rgba(185, 210, 255, ${0.07 * strength * pulse})`);
+        g.addColorStop(1, 'rgba(180, 200, 255, 0)');
+      } else {
+        g.addColorStop(0, `rgba(255, 245, 210, ${0.16 * strength * pulse})`);
+        g.addColorStop(0.5, `rgba(255, 232, 180, ${0.06 * strength * pulse})`);
+        g.addColorStop(1, 'rgba(255, 230, 180, 0)');
+      }
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+
+      // Sea shimmer sparkles near right bay window
+      for (let i = 0; i < 10; i++) {
+        const sx = W * (0.80 + ((i * 0.073) % 0.17));
+        const sy = H * (0.29 + ((i * 0.041) % 0.10));
+        const a = Math.max(0, Math.sin(t * (1.8 + i * 0.3) + i * 2.1)) * 0.45 * strength;
+        if (a < 0.03) continue;
+        ctx.fillStyle = mood === 'sunset' ? `rgba(255, 224, 150, ${a})` : `rgba(255, 250, 230, ${a})`;
+        ctx.beginPath();
+        ctx.ellipse(sx, sy, 4 + a * 6, 1.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // 2. Night / Evening: window stars + distant lighthouse beam + warm lamp glow
+    if (mood === 'evening' || mood === 'night') {
+      // Warm table lamp halo (left-center)
+      const lx = W * 0.36, ly = H * 0.32;
+      const lp = 0.88 + Math.sin(t * 1.1) * 0.12;
+      const lg = ctx.createRadialGradient(lx, ly, 0, lx, ly, W * 0.24);
+      lg.addColorStop(0, `rgba(255, 206, 130, ${0.18 * strength * lp})`);
+      lg.addColorStop(0.5, `rgba(255, 178, 95, ${0.06 * strength * lp})`);
+      lg.addColorStop(1, 'rgba(255, 160, 80, 0)');
+      ctx.fillStyle = lg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Lighthouse gentle pulse at right cliff (~84.5%, 18.5%)
+      const bh = Math.pow(Math.max(0, Math.sin(t * 0.9)), 3) * 0.65 * strength;
+      if (bh > 0.02) {
+        const bx = W * 0.846, by = H * 0.185;
+        const bg = ctx.createRadialGradient(bx, by, 0, bx, by, W * 0.055);
+        bg.addColorStop(0, `rgba(255, 248, 210, ${bh})`);
+        bg.addColorStop(1, 'rgba(255, 235, 160, 0)');
+        ctx.fillStyle = bg;
+        ctx.fillRect(bx - W * 0.06, by - W * 0.06, W * 0.12, W * 0.12);
+      }
+
+      // Window twinkling stars
+      for (const s of stars) {
+        const a = (0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase))) * 0.65 * strength;
+        ctx.fillStyle = `rgba(215, 236, 255, ${a})`;
+        ctx.beginPath();
+        ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // 3. Soft drifting dust motes / stardust across room
+    const moteRgb = mood === 'sunset' ? '255, 214, 150' : (mood === 'night' || mood === 'evening') ? '186, 224, 255' : '255, 246, 220';
+    for (const p of particles) {
+      p.x += p.vx * (dt * 60);
+      p.y += p.vy * (dt * 60);
+      if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+      if (p.x < -0.02) p.x = 1.02;
+      if (p.x > 1.02) p.x = -0.02;
+      const a = (0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * p.speed + p.phase))) * 0.42 * strength;
+      ctx.fillStyle = `rgba(${moteRgb}, ${a})`;
+      ctx.beginPath();
+      ctx.arc(p.x * W, p.y * H, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 4. Delicate warm tea steam rising above center table
+    for (const st of steam) {
+      st.t = (st.t + st.speed * dt) % 1;
+      const alpha = Math.sin(st.t * Math.PI) * 0.065 * strength;
+      if (alpha <= 0.005) continue;
+      const sx = W * (0.335 + st.xOff + Math.sin(st.t * 4 + st.size) * 0.006);
+      const sy = H * (0.76 - st.t * 0.11);
+      const sr = st.size * (0.7 + st.t * 1.4);
+      const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr);
+      sg.addColorStop(0, `rgba(255, 248, 238, ${alpha})`);
+      sg.addColorStop(1, 'rgba(255, 248, 238, 0)');
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Initial load + 1-minute clock check for auto mode
+  applySlot(slotForNow(), true);
+  setInterval(() => {
+    if (cfg.timeMode === 'auto') applySlot(slotForNow(), false);
+  }, 60000);
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>

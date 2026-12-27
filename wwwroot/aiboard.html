@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="starlight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MacDock · 四 AI 协作</title>
+  <link rel="stylesheet" href="aiboard.css">
+</head>
+<body>
+  <main id="stage">
+    <section id="card" class="glass-card" role="region" aria-label="四 AI 协作状态卡片">
+      <div class="glass" aria-hidden="true"></div><div class="stars" aria-hidden="true"></div>
+      <span class="rim" aria-hidden="true"></span>
+      <div class="body">
+        <header class="top title-zone" title="拖动移动 · 双击复位">
+          <i class="spark" aria-hidden="true"></i><h1>四 AI 协作</h1>
+          <span id="online" class="pill" title="检测到正在运行的成员">— / 4 在线</span>
+          <button id="refresh" class="icon-btn" aria-label="刷新成员状态" title="刷新检测">↻</button>
+        </header>
+        <div id="members" class="members" role="list" aria-label="协作成员"></div>
+        <footer class="foot"><span id="note" role="status" aria-live="polite">正在检测工作台…</span></footer>
+      </div>
+      <span class="rz rz-n" data-edge="n" aria-hidden="true"></span><span class="rz rz-s" data-edge="s" aria-hidden="true"></span>
+      <span class="rz rz-e" data-edge="e" aria-hidden="true"></span><span class="rz rz-w" data-edge="w" aria-hidden="true"></span>
+      <span class="rz rz-ne" data-edge="ne" aria-hidden="true"></span><span class="rz rz-nw" data-edge="nw" aria-hidden="true"></span>
+      <span class="rz rz-se" data-edge="se" aria-hidden="true"></span><span class="rz rz-sw" data-edge="sw" aria-hidden="true"></span>
+    </section>
+  </main>
+  <script src="aiboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="gemini">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MacDock Performance Card</title>
+  <link rel="stylesheet" href="island.css">
+</head>
+<body>
+  <div id="stage">
+    <div id="perfCard" class="perf-card" role="region" aria-label="MacDock 性能监控卡片">
+      <div class="card-glass" aria-hidden="true"></div>
+      <div class="card-bg" aria-hidden="true">
+        <img class="card-bg-img" src="dragon-bg.jpg" alt="">
+        <div class="card-bg-scrim"></div>
+      </div>
+      <div class="card-rim" aria-hidden="true"></div>
+
+      <!-- 顶部栏 -->
+      <div class="card-top">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="card-title">性能监控</span>
+        <button id="cleanMemBtn" class="clean-btn" type="button" title="一键清理闲置内存与显存（含 ComfyUI 残留模型）">清理</button>
+        <span class="card-clock" id="clockText">--:--</span>
+        <span class="drag-grip" aria-hidden="true"></span>
+      </div>
+
+      <!-- CPU + 动态波形 -->
+      <div class="metric-block cpu-block">
+        <div class="metric-head">
+          <div class="cpu-title-wrap">
+            <div class="cpu-title-row">
+              <span class="metric-label">CPU 处理器</span>
+              <span class="temp-pill" id="cpuTemp">--°C</span>
+            </div>
+            <span class="cpu-model" id="cpuModel">检测型号中…</span>
+          </div>
+          <span class="metric-big" id="cpuVal">--%</span>
+        </div>
+        <div class="spark-wrap">
+          <svg class="spark" viewBox="0 0 220 38" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="cpuGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+            <path id="cpuArea" fill="url(#cpuGrad)" d=""/>
+            <path id="cpuLine" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" d=""/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- GPU (RTX 4080 SUPER) -->
+      <div class="metric-block" id="gpuBlock">
+        <div class="metric-head">
+          <span class="metric-label" id="gpuName">RTX 4080 SUPER</span>
+          <span class="temp-pill" id="gpuTemp">--°C</span>
+          <span class="metric-big" id="gpuVal">--%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bar-gpu" id="gpuBar"></div></div>
+        <div class="metric-sub">
+          <span>显存 VRAM</span>
+          <span id="vramText">-- / -- GB</span>
+        </div>
+      </div>
+
+      <!-- iGPU (AMD 9700X 核显) -->
+      <div class="metric-block igpu-block" id="igpuBlock" style="display:none">
+        <div class="metric-head">
+          <span class="metric-label">AMD 核显</span>
+          <span class="temp-pill" id="igpuTemp">--°C</span>
+          <span class="metric-sub-inline" id="igpuMem">-- GB</span>
+          <span class="metric-big" id="igpuVal">--%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bar-igpu" id="igpuBar"></div></div>
+      </div>
+
+      <!-- RAM 物理内存 -->
+      <div class="metric-block">
+        <div class="metric-head">
+          <span class="metric-label">内存 RAM</span>
+          <span class="metric-sub-inline" id="ramGb">-- / -- GB</span>
+          <span class="metric-big" id="ramVal">--%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bar-ram" id="ramBar"></div></div>
+      </div>
+
+      <!-- 实时网速 -->
+      <div class="net-grid">
+        <div class="net-pill">
+          <span class="net-arrow down">↓</span>
+          <div class="net-meta">
+            <span class="net-tag">下载</span>
+            <span class="net-val" id="netDown">0 KB/s</span>
+          </div>
+        </div>
+        <div class="net-pill">
+          <span class="net-arrow up">↑</span>
+          <div class="net-meta">
+            <span class="net-tag">上传</span>
+            <span class="net-val" id="netUp">0 KB/s</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 磁盘余量（自动列出全部本地固定盘） -->
+      <div class="disk-block" id="diskBlock"></div>
+
+      <!-- 四边四角拖拽缩放热区 -->
+      <div class="rz rz-n" data-edge="n"></div>
+      <div class="rz rz-s" data-edge="s"></div>
+      <div class="rz rz-e" data-edge="e"></div>
+      <div class="rz rz-w" data-edge="w"></div>
+      <div class="rz rz-nw" data-edge="nw"></div>
+      <div class="rz rz-ne" data-edge="ne"></div>
+      <div class="rz rz-sw" data-edge="sw"></div>
+      <div class="rz rz-se" data-edge="se" title="拖动调节大小"></div>
+    </div>
+  </div>
+  <script src="island.js"></script>
+</body>
+</html>

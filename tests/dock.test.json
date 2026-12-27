@@ -1,0 +1,36 @@
+{
+    "maxIcons":  6,
+    "iconSize":  64,
+    "apps":  [
+                 {
+                     "name":  "测试应用 1",
+                     "path":  "C:\\Windows\\System32\\cmd.exe",
+                     "args":  "/c echo launched\u003eF:\\猫猫之家\\MacDock\\tests\\results\\launch-marker.txt"
+                 },
+                 {
+                     "name":  "测试应用 2",
+                     "path":  "C:\\Windows\\System32\\cmd.exe",
+                     "args":  "/c echo launched\u003eF:\\猫猫之家\\MacDock\\tests\\results\\launch-marker.txt"
+                 },
+                 {
+                     "name":  "测试应用 3",
+                     "path":  "C:\\Windows\\System32\\cmd.exe",
+                     "args":  "/c echo launched\u003eF:\\猫猫之家\\MacDock\\tests\\results\\launch-marker.txt"
+                 },
+                 {
+                     "name":  "测试应用 4",
+                     "path":  "C:\\Windows\\System32\\cmd.exe",
+                     "args":  "/c echo launched\u003eF:\\猫猫之家\\MacDock\\tests\\results\\launch-marker.txt"
+                 },
+                 {
+                     "name":  "测试应用 5",
+                     "path":  "C:\\Windows\\System32\\cmd.exe",
+                     "args":  "/c echo launched\u003eF:\\猫猫之家\\MacDock\\tests\\results\\launch-marker.txt"
+                 },
+                 {
+                     "name":  "测试应用 6",
+                     "path":  "C:\\Windows\\System32\\cmd.exe",
+                     "args":  "/c echo launched\u003eF:\\猫猫之家\\MacDock\\tests\\results\\launch-marker.txt"
+                 }
+             ]
+}

@@ -1,0 +1,31 @@
+{
+    "apps":  [
+                 {
+                     "args":  "--mark \"F:\\猫猫之家\\MacDock\\tests\\results\\p2-marker.txt\"",
+                     "path":  "F:\\猫猫之家\\MacDock\\tools\\MacDockClickTarget\\dist\\MacDockClickTarget.exe",
+                     "name":  "测试固定"
+                 },
+                 {
+                     "name":  "WPS Office",
+                     "path":  "C:\\Windows\\System32\\notepad.exe"
+                 },
+                 {
+                     "name":  "Suno",
+                     "path":  "C:\\Windows\\System32\\calc.exe"
+                 },
+                 {
+                     "name":  "记事本2",
+                     "path":  "C:\\Windows\\System32\\notepad.exe"
+                 }
+             ],
+    "maxIcons":  4,
+    "autoScanDesktop":  false,
+    "pins":  [
+                 "WPS Office",
+                 "Suno"
+             ],
+    "hide":  [
+                 "Antigravity",
+                 "DeepSeek Harness"
+             ]
+}

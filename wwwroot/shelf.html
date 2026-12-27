@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="starlight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MacDock · 暂存架与剪切板</title>
+  <link rel="stylesheet" href="shelf.css">
+</head>
+<body>
+  <main id="stage">
+    <section id="card" class="glass-card" role="region" aria-label="文件暂存架与剪切板历史">
+      <div class="glass" aria-hidden="true"></div><div class="stars" aria-hidden="true"></div>
+      <span class="rim" aria-hidden="true"></span>
+      <div class="body">
+        <header class="top title-zone" title="拖动移动 · 双击标题区复位">
+          <i class="spark" aria-hidden="true"></i><span class="brand">小架子</span><span class="grip" aria-hidden="true"></span><span class="privacy" title="剪贴板历史仅保存在本机内存，应用重启后清空">仅本地内存</span>
+        </header>
+        <div class="tabs" role="tablist" aria-label="切换卡片内容" data-no-drag>
+          <button id="filesTab" class="tab active" type="button" role="tab" aria-controls="filesPanel" aria-selected="true">暂存架<span id="fileCount" class="count">0</span></button>
+          <button id="clipTab" class="tab" type="button" role="tab" aria-controls="clipPanel" aria-selected="false" tabindex="-1">剪切板<span id="clipCount" class="count">0</span></button>
+        </div>
+        <div class="panel-wrap">
+          <section id="filesPanel" class="panel" role="tabpanel" aria-labelledby="filesTab" tabindex="-1">
+            <div class="file-tools" data-no-drag>
+              <button id="addFiles" class="primary-btn add-btn" type="button">＋ 添加文件</button>
+              <button id="clearFiles" class="text-btn" type="button">清空</button>
+            </div>
+            <div id="fileDrop" class="file-drop">
+              <div id="fileList" class="file-list" role="list" aria-label="已暂存的文件"></div>
+              <p id="emptyFiles" class="empty"><span class="drop-icon" aria-hidden="true">＋</span><span>把文件拖到这里，随手一起放</span><small>列表可清空，原文件始终保留</small></p>
+              <div id="dropCue" class="drop-cue" aria-hidden="true"><span>松手，暂存这些文件</span></div>
+            </div>
+            <span id="fileHint" class="panel-hint">点条目复制路径 · 点 ↗ 定位文件</span>
+          </section>
+          <section id="clipPanel" class="panel" role="tabpanel" aria-labelledby="clipTab" tabindex="-1" hidden>
+            <div id="clipList" class="clip-list" aria-label="剪切板历史，点击记录可写回剪切板"></div>
+            <p id="emptyClips" class="empty"><span class="drop-icon" aria-hidden="true">▤</span><span>复制过的文字与图片会出现在这里</span><small>点击任意一条，立即写回系统剪切板</small></p>
+          </section>
+        </div>
+        <footer class="foot"><span id="status" role="status" aria-live="polite">拖入文件，或复制一点有趣的文字</span></footer>
+      </div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <span class="rz rz-n" data-edge="n" aria-hidden="true"></span><span class="rz rz-s" data-edge="s" aria-hidden="true"></span>
+      <span class="rz rz-e" data-edge="e" aria-hidden="true"></span><span class="rz rz-w" data-edge="w" aria-hidden="true"></span>
+      <span class="rz rz-ne" data-edge="ne" aria-hidden="true"></span><span class="rz rz-nw" data-edge="nw" aria-hidden="true"></span>
+      <span class="rz rz-se" data-edge="se" aria-hidden="true"></span><span class="rz rz-sw" data-edge="sw" aria-hidden="true"></span>
+    </section>
+  </main>
+  <script src="shelf.js"></script>
+</body>
+</html>

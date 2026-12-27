@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- net8.0-windows10.0.19041.0 用于启用 WinRT 投影（SMTC 媒体控制 GlobalSystemMediaTransportControlsSessionManager） -->
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <AssemblyName>MacDock</AssemblyName>
+    <RootNamespace>MacDock</RootNamespace>
+    <ApplicationUseCompatibleTextRendering>false</ApplicationUseCompatibleTextRendering>
+    <Version>0.2.0</Version>
+    <Product>MacDock</Product>
+    <Description>Windows 11 液态冰晶 Dock + 灵动岛（Phase 2）</Description>
+    <AssemblyVersion>0.2.0.0</AssemblyVersion>
+    <FileVersion>0.2.0.0</FileVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WPF" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" />
+    <!-- WinRT 投影（Windows.Media.Control / Windows.Foundation）由 SDK 针对 TFM net8.0-windows10.0.19041.0 自动引入
+         Microsoft.Windows.SDK.NET.Ref（DotnetPlatform 包，不能作为普通 PackageReference 添加） -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="wwwroot\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- 只编译宿主自身源码：tools\、tests\、dist\、bin/obj 与 Media\SmtcProbe 不参与 -->
+  <ItemGroup>
+    <Compile Remove="tools\**;tests\**;dist\**;bin\**;obj\**;Media\SmtcProbe\**" />
+    <EmbeddedResource Remove="tools\**;tests\**;dist\**;bin\**;obj\**;Media\SmtcProbe\**" />
+    <None Remove="tools\**;tests\**;dist\**;bin\**;obj\**;Media\SmtcProbe\**" />
+    <Content Remove="tools\**;tests\**;dist\**;bin\**;obj\**;Media\SmtcProbe\**" />
+    <Page Remove="tools\**;tests\**;dist\**;bin\**;obj\**;Media\SmtcProbe\**" />
+  </ItemGroup>
+
+</Project>

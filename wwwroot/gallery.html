@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="starlight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MacDock · 玻璃画廊</title>
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+  <main id="stage">
+    <section id="galleryCard" class="liquid-card gallery-card" role="region" aria-label="桌面玻璃画廊" tabindex="-1">
+      <div class="card-glass" aria-hidden="true"></div>
+      <div class="vector-sheen" aria-hidden="true"></div>
+      <img id="slideA" class="slide is-visible" alt="" draggable="false">
+      <img id="slideB" class="slide" alt="" draggable="false">
+      <div class="photo-shade" aria-hidden="true"></div>
+      <header class="title-zone">
+        <span class="eyebrow"><i class="spark" aria-hidden="true"></i>玻璃画廊</span>
+        <span class="title-hint"><span id="photoCounter">0 / 0</span><small id="uploadFrames">默认画廊</small></span>
+        <span class="drag-grip" aria-hidden="true"></span>
+        <button id="pickFolder" class="ghost-button" type="button" title="切换自定义文件夹" aria-label="切换自定义相册文件夹">切换相册</button>
+      </header>
+      <p id="photoNotice" class="photo-notice" role="status" aria-live="polite"></p>
+      <div class="control-dock" role="group" aria-label="相册控制">
+        <button id="prevPhoto" data-step="1" type="button" aria-label="上一张" title="上一张：←">‹</button>
+        <button id="togglePlay" type="button" class="is-primary" aria-label="暂停轮播" title="暂停或播放">❚❚</button>
+        <button id="nextPhoto" data-step="1" type="button" aria-label="下一张" title="下一张：→；单击画面也可以">›</button>
+        <span class="control-vr" aria-hidden="true"></span>
+        <button id="openFolder" type="button" aria-label="打开图库文件夹" title="打开图库文件夹">▱</button>
+        <button id="changeFolder" type="button" aria-label="切换自定义文件夹" title="切换自定义文件夹">⌁</button>
+      </div>
+      <span class="gallery-rail" aria-hidden="true"><i id="slideProgress"></i></span>
+      <span class="card-rim" aria-hidden="true"></span>
+    </section>
+    <div class="resize-handles" aria-hidden="true"></div>
+  </main>
+  <script src="gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+{
+    "generatedAt":  "2026-12-27 21:54:54",
+    "pass":  18,
+    "fail":  0,
+    "total":  18,
+    "checks":  [
+                   {
+                       "name":  ".lnk 自动扫描（用户+公共桌面）",
+                       "pass":  true,
+                       "detail":  "scanned=50 apps=12 withShortcut=12 withArgs=4"
+                   },
+                   {
+                       "name":  "快捷方式解析目标/参数（真实目标存在）",
+                       "pass":  true,
+                       "detail":  "sample=C:\\Users\\AMD\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe"
+                   },
+                   {
+                       "name":  "dock.json pins 排序 + hide 隐藏",
+                       "pass":  true,
+                       "detail":  "order=[WPS Office | Suno | 测试固定 | 记事本2]"
+                   },
+                   {
+                       "name":  "运行窗口追踪 → 真实运行星点（非乐观点亮）",
+                       "pass":  true,
+                       "detail":  "running=[Antigravity, DeepSeek Harness]; 未运行的测试应用 running=false：True"
+                   },
+                   {
+                       "name":  "开始按钮槽位（星芒）在布局中",
+                       "pass":  true,
+                       "detail":  "start=(hitX=174, hitY=79)"
+                   },
+                   {
+                       "name":  "灵动岛为顶部紧凑窗口（非全屏宽）",
+                       "pass":  true,
+                       "detail":  "island rect=1544,2,2296,216 rgn=3:26,8,727,69 window=3840"
+                   },
+                   {
+                       "name":  "灵动岛无灰砖：DWM extendFrame + 未启用系统背景",
+                       "pass":  true,
+                       "detail":  "extendFrame ok"
+                   },
+                   {
+                       "name":  "AppBar 仅注册折叠高度（工作区顶部被裁 60px）",
+                       "pass":  true,
+                       "detail":  "workArea=0,60,3840,2160"
+                   },
+                   {
+                       "name":  "灵动岛截图：胶囊外像素透出桌面（无灰砖）",
+                       "pass":  true,
+                       "detail":  "PASS: capsule_std=30.6 capsule_mean=[127.0, 157.0, 189.0] corner_vs_desktop=2.3 greyish%=0.1"
+                   },
+                   {
+                       "name":  "灵动岛展开不改变 AppBar 工作区（仍只占折叠高度）",
+                       "pass":  true,
+                       "detail":  "workArea before=0,60,3840,2160 after=0,60,3840,2160 (cursorMoved=False islandRgn=3:26,8,727,69)"
+                   },
+                   {
+                       "name":  "全屏应用检测 → Dock 与灵动岛自动隐藏",
+                       "pass":  true,
+                       "detail":  "entered=True dockHidden=True islandHidden=True"
+                   },
+                   {
+                       "name":  "退出全屏后自动恢复显示并恢复定时器",
+                       "pass":  true,
+                       "detail":  "exited=True dockShown=True islandShown=True"
+                   },
+                   {
+                       "name":  "全屏期间暂停渲染/轮询（日志标注 pause）",
+                       "pass":  true,
+                       "detail":  "pause flag logged"
+                   },
+                   {
+                       "name":  "强杀后 explorer 进程不变",
+                       "pass":  true,
+                       "detail":  "before=[2880,12336,26980] after=[2880,12336,26980]"
+                   },
+                   {
+                       "name":  "强杀后系统托盘窗口仍有效",
+                       "pass":  true,
+                       "detail":  "Shell_TrayWnd 0x1015E -\u003e 0x1015E"
+                   },
+                   {
+                       "name":  "强杀后任务栏自动隐藏设置不变",
+                       "pass":  true,
+                       "detail":  "sha256 ok"
+                   },
+                   {
+                       "name":  "强杀后 AppBar 释放（岛窗口销毁、工作区恢复全屏）",
+                       "pass":  true,
+                       "detail":  "islandAlive=False workAreaAfter=0,0,3840,2160 (before had top 34 extra)"
+                   },
+                   {
+                       "name":  "黑金巡猎皮肤（--theme blackgold 启动生效）",
+                       "pass":  true,
+                       "detail":  "layout.theme=blackgold log_theme=ok; PASS: mid RGB=(135.0,117.4,106.7) warm%=59.0 cool%=28.8 dark=81353"
+                   }
+               ]
+}

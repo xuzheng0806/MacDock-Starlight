@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="gemini">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MacDock Clock Card</title>
+  <link rel="stylesheet" href="clock.css">
+</head>
+<body>
+  <main id="stage">
+    <section id="clockCard" class="clock-card" role="region" aria-label="桌面时间卡片" tabindex="-1">
+      <div class="card-glass" aria-hidden="true"></div>
+      <div class="card-stars" aria-hidden="true"></div>
+      <div class="card-rim" aria-hidden="true"></div>
+      <div class="clock-body">
+        <header class="clock-top">
+          <span class="greeting"><i class="greeting-star" aria-hidden="true"></i><span id="greeting">你好</span></span>
+          <span class="drag-grip" aria-hidden="true"></span>
+          <span class="lunar" id="lunar">农历</span>
+        </header>
+        <div class="time-row">
+          <time id="clockTime" class="clock-time" datetime="" aria-label="当前时间">
+            <span id="hourMinute" class="hour-minute">--:--</span><span id="clockSeconds" class="clock-seconds">:--</span>
+          </time>
+        </div>
+        <div class="date-row"><time id="dateText" datetime="">----年-月-日 · 星期-</time></div>
+        <div class="weather-row" id="weatherRow" title="点击刷新实时天气">
+          <span class="w-icon" id="wIcon">⛅</span>
+          <span class="w-temp" id="wTemp">--°</span>
+          <span class="w-desc" id="wDesc">定位天气中…</span>
+          <span class="w-range" id="wRange"></span>
+          <span class="w-city" id="wCity"></span>
+        </div>
+        <div class="exit-row" id="exitRow" title="点击刷新外网出口节点时间">
+          <span class="e-icon">🌐</span>
+          <span class="e-city" id="exitCity">检测外网出口…</span>
+          <strong class="e-time" id="exitTime">--:--:--</strong>
+          <span class="e-offset" id="exitOffset"></span>
+        </div>
+      </div>
+      <span class="second-rail" aria-hidden="true"><i id="secondProgress"></i></span>
+      <div class="rz rz-n" data-edge="n"></div>
+      <div class="rz rz-s" data-edge="s"></div>
+      <div class="rz rz-w" data-edge="w"></div>
+      <div class="rz rz-e" data-edge="e"></div>
+      <div class="rz rz-nw" data-edge="nw"></div>
+      <div class="rz rz-ne" data-edge="ne"></div>
+      <div class="rz rz-sw" data-edge="sw"></div>
+      <div class="rz rz-se" data-edge="se"></div>
+    </section>
+  </main>
+  <script src="clock.js"></script>
+</body>
+</html>

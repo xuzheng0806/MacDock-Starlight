@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="gemini">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MacDock · 灵动岛通知</title>
+  <link rel="stylesheet" href="notify.css">
+</head>
+<body>
+  <main id="stage">
+    <article id="card" class="notify" role="button" tabindex="0" aria-label="打开通知来源应用">
+      <div class="glass" aria-hidden="true"></div>
+      <div class="rim" aria-hidden="true"></div>
+      <span class="app-badge" id="badge" aria-hidden="true">M</span>
+      <section class="message" aria-live="polite" aria-atomic="true">
+        <header class="eyebrow">
+          <span class="app-name" id="appName">MacDock</span>
+          <span class="sep" aria-hidden="true"></span>
+          <time id="arrivedAt"></time>
+          <span class="pulse" aria-hidden="true"></span>
+          <span class="new-tag">新通知</span>
+        </header>
+        <h1 class="title" id="title">灵动岛，正在候命</h1>
+        <p class="body" id="body" aria-hidden="true"></p>
+      </section>
+      <button id="close" class="close" type="button" aria-label="立即关闭通知" title="立即关闭">×</button>
+      <div class="progress" id="progress" aria-hidden="true"><i id="progressFill"></i></div>
+    </article>
+  </main>
+  <script src="notify.js"></script>
+</body>
+</html>

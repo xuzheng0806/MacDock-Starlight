@@ -1,0 +1,8 @@
+Created in 0 ms; listening...
+IsAvailable=True; ChangedEvents=0
+HasSession=False; Title=; Artist=; Album=; AppId=
+IsPlaying=False; Status=; PositionMs=0; DurationMs=0
+ArtworkDataUrlLength=0; ArtworkPrefix=(none)
+UpdatedAt=0001-01-01T00:00:00.0000000; ExitElapsedMs=6020
+PropertyTypes: HasSession=Boolean; Title=String; Artist=String; Album=String; AppId=String; IsPlaying=Boolean; Status=String; PositionMs=Double; DurationMs=Double; ArtworkDataUrl=string?; UpdatedAt=DateTime
+PublicMembers: Constructor:.ctor, Event:Changed, Event:CommandFailed, Method:Dispose, Method:NextAsync, Method:PlayPauseAsync, Method:PreviousAsync, Method:Start, Method:Stop, Method:add_Changed, Method:add_CommandFailed, Method:get_Current, Method:get_IsAvailable, Method:remove_Changed, Method:remove_CommandFailed, Property:Current, Property:IsAvailable
