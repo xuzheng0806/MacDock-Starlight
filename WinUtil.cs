@@ -45,6 +45,14 @@ internal static class WinUtil
         catch { return false; }
     }
 
+    private static bool IsIgnoredFullscreenWindow(string className, string title)
+    {
+        if (ShellClasses.Contains(className)) return true;
+        if (!string.IsNullOrEmpty(title) && title.Contains("Gemini 娘桌宠", StringComparison.OrdinalIgnoreCase))
+            return true;
+        return false;
+    }
+
     private delegate bool EnumWindowsProc(IntPtr hwnd, IntPtr lParam);
 
     [DllImport("user32.dll")]
@@ -328,7 +336,8 @@ internal static class WinUtil
                 && IsWindowVisible(fg) && !IsIconic(fg))
             {
                 string fgClass = GetClassNameText(fg);
-                if (!ShellClasses.Contains(fgClass))
+                string fgTitle = GetWindowTextValue(fg);
+                if (!IsIgnoredFullscreenWindow(fgClass, fgTitle))
                 {
                     uint fgPid = 0;
                     GetWindowThreadProcessId(fg, out fgPid);
@@ -346,7 +355,7 @@ internal static class WinUtil
                             bool qunsFull = SHQueryUserNotificationState(out int quns) == 0 && (quns == 2 || quns == 3 || quns == 4);
                             if (qunsFull || IsBorderless(fg))
                             {
-                                return new FullscreenInfo(fg, fgPid, GetWindowTextValue(fg), fgClass, mi.Monitor, fgRect);
+                                return new FullscreenInfo(fg, fgPid, fgTitle, fgClass, mi.Monitor, fgRect);
                             }
                         }
                     }
@@ -376,7 +385,7 @@ internal static class WinUtil
                     string className = GetClassNameText(hwnd);
                     if (ShellClasses.Contains(className)) return true;
                     string title = GetWindowTextValue(hwnd);
-                    if (string.IsNullOrWhiteSpace(title)) return true;
+                    if (string.IsNullOrWhiteSpace(title) || IsIgnoredFullscreenWindow(className, title)) return true;
 
                     if (!GetWindowRect(hwnd, out WindowRect window)) return true;
                     if (window.Right <= window.Left || window.Bottom <= window.Top) return true;
