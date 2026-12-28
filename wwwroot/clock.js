@@ -199,7 +199,6 @@
     const dayTag = sameDay ? '' : `${d.getUTCMonth() + 1}/${d.getUTCDate()} `;
     $('exitTime').textContent = `${dayTag}${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}:${pad2(d.getUTCSeconds())}`;
   }
-  setInterval(updateExitClock, 1000);
 
   if (WV) {
     WV.addEventListener('message', (ev) => {
@@ -258,7 +257,8 @@
   window.addEventListener('error', (ev) => post({ type: 'clock-log', message: String(ev.message || 'resource error') }));
   window.addEventListener('unhandledrejection', (ev) => post({ type: 'clock-log', message: String(ev.reason) }));
   draw();
-  setInterval(tick, 1000);
+  updateExitClock();
+  setInterval(() => { tick(); updateExitClock(); }, 1000);
   fitType();
   sendRegion();
   post({ type: 'clock-ready', w: window.innerWidth, h: window.innerHeight, dpr: window.devicePixelRatio || 1 });

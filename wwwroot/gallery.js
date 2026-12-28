@@ -293,7 +293,7 @@
   window.addEventListener('resize', () => { fit(); S.regionSig = ''; postRegion(); });
   const layout = new ResizeObserver(() => { fit(); S.regionSig = ''; postRegion(); });
   layout.observe(stage);
-  setInterval(drawProgress, 500);
+  setInterval(drawProgress, 1000);
   drawProgress();
   fit();
   applyMessage(window.__MACDOCK_GALLERY_INIT__);

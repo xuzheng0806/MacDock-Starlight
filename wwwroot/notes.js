@@ -4,7 +4,7 @@
   const root = document.documentElement;
   const $ = (id) => document.getElementById(id);
   const stage = $('stage'), card = $('card'), input = $('todoInput'), list = $('todoList');
-  const S = { pad: 8, radius: 26, region: '', ready: false, todos: [], total: 25, remaining: 25 * 60, deadline: 0, running: false, finished: false, custom: false, request: 0, flushTimer: 0, batch: [], lastText: '' };
+  const S = { pad: 8, radius: 26, region: '', ready: false, todos: [], total: 25, remaining: 25 * 60, deadline: 0, running: false, finished: false, custom: false, request: 0, flushTimer: 0, tickTimer: 0, batch: [], lastText: '' };
   const post = (message) => { try { WV?.postMessage(message); } catch (_) {} };
   function setTheme(theme) { root.dataset.theme = theme === 'blackgold' ? 'blackgold' : 'starlight'; }
   function region() { const w = card.clientWidth, h = card.clientHeight; const signature = `${card.offsetLeft},${card.offsetTop},${w},${h},${S.radius},${innerWidth},${innerHeight}`; if (!w || !h || signature === S.region) return; S.region = signature; post({ type: 'card-region', parts: [{ x: card.offsetLeft, y: card.offsetTop, w, h, r: S.radius }] }); }
@@ -65,12 +65,16 @@
     $('timerProgress').style.transform = `scaleX(${S.total > 0 ? Math.min(1, total / S.total) : 0})`;
     card.classList.toggle('timer-done', S.finished);
   }
+  function syncTickLoop() {
+    if (S.running && !S.tickTimer) S.tickTimer = setInterval(tick, 250);
+    else if (!S.running && S.tickTimer) { clearInterval(S.tickTimer); S.tickTimer = 0; }
+  }
   function tick() {
-    if (!S.running) return;
+    if (!S.running) { syncTickLoop(); return; }
     const remain = Math.max(0, Math.ceil((S.deadline - Date.now()) / 1000));
     if (remain !== S.remaining) { S.remaining = remain; renderTimer(); }
     if (!remain) {
-      S.running = false; S.deadline = 0; S.finished = true; renderTimer(); post({ type: 'timer-finished' });
+      S.running = false; S.deadline = 0; S.finished = true; syncTickLoop(); renderTimer(); post({ type: 'timer-finished' });
     }
   }
   function selectPreset(minutes) {
@@ -97,10 +101,11 @@
     S.running = !S.running;
     if (S.running) { S.remaining = Math.max(1, S.remaining); S.deadline = Date.now() + S.remaining * 1000; }
     else { S.deadline = 0; }
+    syncTickLoop();
     renderTimer();
   });
-  $('timerReset').addEventListener('click', () => { S.running = false; S.finished = false; S.remaining = S.total; S.deadline = 0; renderTimer(); });
-  setInterval(tick, 250); document.addEventListener('visibilitychange', tick);
+  $('timerReset').addEventListener('click', () => { S.running = false; S.finished = false; S.remaining = S.total; S.deadline = 0; syncTickLoop(); renderTimer(); });
+  document.addEventListener('visibilitychange', tick);
   WV?.addEventListener('message', (ev) => {
     const msg = ev.data; if (!msg || typeof msg !== 'object') return;
     switch (msg.type) {
